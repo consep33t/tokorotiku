@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Tokorotiku Caramel-inspired Palette */
+  --color-karamel: #7c2d12;          /* Orange-roasted brown */
+  --color-karamel-light: #9a3412;    /* Toast roast */
+  --color-karamel-warm: #c2410c;     /* Caramel honey */
+  --color-karamel-sweet: #ea580c;    /* Golden orange */
+  --color-karamel-accent: #f97316;   /* Rich caramel glaze */
+  --color-krem: #fdfbf7;             /* Delicious bread yeast cream background */
+  --color-krem-dark: #f5eedf;        /* Roasted flour cream */
+  --color-krem-card: #ffffff;
+}
+
+body {
+  background-color: var(--color-krem);
+  font-family: var(--font-sans);
+  color: #2d1c10;                    /* Rich brown crust text */
+  min-height: 100vh;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Elegant toast overlay mask gradient */
+.bg-caramel-toast-gradient {
+  background: linear-gradient(135deg, #7c2d12 0%, #c2410c 100%);
+}

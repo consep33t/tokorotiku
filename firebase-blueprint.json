@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profiles synchronizing credentials with role configuration",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Authentication UID" },
+        "email": { "type": "string", "description": "Registered email address" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "outlet": {
+      "title": "Outlet",
+      "description": "Bakery physical outlets mapped to individual admin accounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" }
+      },
+      "required": ["id", "name", "address", "adminEmail"]
+    },
+    "bread": {
+      "title": "Bread",
+      "description": "Baked breads menu items and their outlet stocks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "outletId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Manis", "Gurih", "Gandum"] },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "recommended": { "type": "boolean" }
+      },
+      "required": ["id", "outletId", "name", "category", "price", "stock", "image"]
+    },
+    "booking": {
+      "title": "Booking",
+      "description": "Bread reservations routed directly per outlet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "outletId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "breadId": { "type": "string" },
+        "breadName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "outletId", "userId", "userName", "userEmail", "breadId", "breadName", "quantity", "totalPrice", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Synchronized user profiles mapped via Firebase UID"
+    },
+    "/outlets/{outletId}": {
+      "schema": "outlet",
+      "description": "List of bakeries with administrator email attributes"
+    },
+    "/breads/{breadId}": {
+      "schema": "bread",
+      "description": "Global list of catalog shop breads available per outlet"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "booking",
+      "description": "Bread reservations that tie direct outlets and customers together"
+    }
+  }
+}
